@@ -1,0 +1,146 @@
+[gd_scene load_steps=5 format=3 uid="uid://cb374n4ev6cq0"]
+
+[ext_resource type="PackedScene" uid="uid://c14jdxmvcjoyh" path="res://plunker/plunker.tscn" id="1_f3sb7"]
+[ext_resource type="Script" uid="uid://bsqm0wj4mogdx" path="res://world.gd" id="1_fj7yv"]
+[ext_resource type="PackedScene" uid="uid://tfs8spwugayg" path="res://plunkette/plunkette.tscn" id="3_tlwt5"]
+[ext_resource type="PackedScene" uid="uid://ciw4g2lqtk20o" path="res://plunket/plunket.tscn" id="4_aqk2v"]
+
+[node name="World" type="Node2D"]
+script = ExtResource("1_fj7yv")
+
+[node name="Plunker" parent="." instance=ExtResource("1_f3sb7")]
+position = Vector2(575, 2)
+
+[node name="Plunkettes" type="Node" parent="."]
+
+[node name="Plunkette" parent="Plunkettes" instance=ExtResource("3_tlwt5")]
+position = Vector2(256, 254)
+_color = 1
+
+[node name="Plunkette2" parent="Plunkettes" instance=ExtResource("3_tlwt5")]
+position = Vector2(132, 177)
+
+[node name="Plunkette3" parent="Plunkettes" instance=ExtResource("3_tlwt5")]
+position = Vector2(391, 170)
+
+[node name="Plunkette4" parent="Plunkettes" instance=ExtResource("3_tlwt5")]
+position = Vector2(518, 250)
+_color = 1
+
+[node name="Plunkette5" parent="Plunkettes" instance=ExtResource("3_tlwt5")]
+position = Vector2(632, 163)
+
+[node name="Plunkette6" parent="Plunkettes" instance=ExtResource("3_tlwt5")]
+position = Vector2(744, 252)
+_color = 1
+
+[node name="Plunkette7" parent="Plunkettes" instance=ExtResource("3_tlwt5")]
+position = Vector2(889, 156)
+
+[node name="Plunkette8" parent="Plunkettes" instance=ExtResource("3_tlwt5")]
+position = Vector2(997, 250)
+_color = 1
+
+[node name="Plunkette9" parent="Plunkettes" instance=ExtResource("3_tlwt5")]
+position = Vector2(244, 386)
+_color = 1
+
+[node name="Plunkette10" parent="Plunkettes" instance=ExtResource("3_tlwt5")]
+position = Vector2(120, 309)
+_color = 2
+
+[node name="Plunkette11" parent="Plunkettes" instance=ExtResource("3_tlwt5")]
+position = Vector2(379, 302)
+_color = 3
+
+[node name="Plunkette12" parent="Plunkettes" instance=ExtResource("3_tlwt5")]
+position = Vector2(506, 382)
+_color = 2
+
+[node name="Plunkette13" parent="Plunkettes" instance=ExtResource("3_tlwt5")]
+position = Vector2(620, 295)
+_color = 2
+
+[node name="Plunkette14" parent="Plunkettes" instance=ExtResource("3_tlwt5")]
+position = Vector2(732, 384)
+_color = 1
+
+[node name="Plunkette15" parent="Plunkettes" instance=ExtResource("3_tlwt5")]
+position = Vector2(877, 288)
+_color = 3
+
+[node name="Plunkette16" parent="Plunkettes" instance=ExtResource("3_tlwt5")]
+position = Vector2(985, 382)
+_color = 2
+
+[node name="Plunket" parent="." instance=ExtResource("4_aqk2v")]
+position = Vector2(9, 505)
+multiplier = 4
+
+[node name="Plunket2" parent="." instance=ExtResource("4_aqk2v")]
+position = Vector2(229, 510)
+multiplier = 2
+
+[node name="Plunket3" parent="." instance=ExtResource("4_aqk2v")]
+position = Vector2(457, 512)
+multiplier = 2
+
+[node name="Plunket4" parent="." instance=ExtResource("4_aqk2v")]
+position = Vector2(676, 516)
+
+[node name="Plunket5" parent="." instance=ExtResource("4_aqk2v")]
+position = Vector2(902, 518)
+multiplier = 7
+
+[node name="Plunket6" parent="." instance=ExtResource("4_aqk2v")]
+position = Vector2(1119, 522)
+multiplier = 10
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="CurrentScoreLabel" type="Label" parent="CanvasLayer"]
+unique_name_in_owner = true
+offset_left = 1047.0
+offset_top = 19.0
+offset_right = 1109.0
+offset_bottom = 42.0
+text = "0 Points"
+
+[node name="OverallScoreLabel" type="Label" parent="CanvasLayer"]
+unique_name_in_owner = true
+offset_left = 1089.0
+offset_top = 43.0
+offset_right = 1151.0
+offset_bottom = 66.0
+text = "0 Points"
+
+[node name="DropsLeftLabel" type="Label" parent="CanvasLayer"]
+unique_name_in_owner = true
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="ReplayButton" type="Button" parent="CanvasLayer"]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -123.5
+offset_top = 18.5
+offset_right = 115.5
+offset_bottom = 114.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 64
+text = "REPLAY"
+
+[connection signal="plunked" from="Plunker" to="." method="_spawn_plunkee"]
+[connection signal="multiplier_updated" from="Plunket" to="." method="_on_plunket_multiplier_updated"]
+[connection signal="multiplier_updated" from="Plunket2" to="." method="_on_plunket_multiplier_updated"]
+[connection signal="multiplier_updated" from="Plunket3" to="." method="_on_plunket_multiplier_updated"]
+[connection signal="multiplier_updated" from="Plunket4" to="." method="_on_plunket_multiplier_updated"]
+[connection signal="multiplier_updated" from="Plunket5" to="." method="_on_plunket_multiplier_updated"]
+[connection signal="multiplier_updated" from="Plunket6" to="." method="_on_plunket_multiplier_updated"]
+[connection signal="pressed" from="CanvasLayer/ReplayButton" to="." method="_replay"]

@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3 uid="uid://tfs8spwugayg"]
+
+[ext_resource type="Texture2D" uid="uid://dgvlh1st2ebep" path="res://icon.svg" id="1_77fpt"]
+[ext_resource type="Script" uid="uid://sa0oudwdx4m4" path="res://plunkette/plunkette.gd" id="1_vnmwh"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_vnmwh"]
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vnmwh"]
+radius = 20.024984
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ukb4c"]
+radius = 23.021729
+
+[node name="Plunkette" type="StaticBody2D"]
+physics_material_override = SubResource("PhysicsMaterial_vnmwh")
+script = ExtResource("1_vnmwh")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("1_77fpt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_vnmwh")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_ukb4c")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

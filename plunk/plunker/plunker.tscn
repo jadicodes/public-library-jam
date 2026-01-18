@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://c14jdxmvcjoyh"]
+
+[ext_resource type="Script" uid="uid://165lec3duvk" path="res://plunker/plunker.gd" id="1_3xo4l"]
+[ext_resource type="Texture2D" uid="uid://dgvlh1st2ebep" path="res://icon.svg" id="2_0khqx"]
+
+[node name="Plunker" type="Node2D"]
+script = ExtResource("1_3xo4l")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_0khqx")

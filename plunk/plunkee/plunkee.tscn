@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://ddvyt6mysi6qy"]
+
+[ext_resource type="Script" uid="uid://yvyf8qwlf50t" path="res://plunkee/plunkee.gd" id="1_eubsw"]
+[ext_resource type="Texture2D" uid="uid://dgvlh1st2ebep" path="res://icon.svg" id="2_osl7n"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_eubsw"]
+radius = 33.0
+
+[node name="Plunkee" type="RigidBody2D"]
+script = ExtResource("1_eubsw")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_osl7n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_eubsw")
